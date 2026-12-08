@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Smaller package: the TypeScript build cache is no longer published.
+- Publishing runs on Node 24 versions of the GitHub Actions and through npm Trusted Publishing.
+
 ## 0.1.0
 
 - Phoneflow node:
