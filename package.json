@@ -1,6 +1,6 @@
 {
   "name": "@phoneflow/n8n-nodes-phoneflow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n nodes to place calls with Phoneflow voice agents and start workflows from call events",
   "license": "MIT",
   "homepage": "https://github.com/getphoneflow/n8n-nodes-phoneflow",
@@ -31,7 +31,7 @@
     "release": "n8n-node release",
     "prepublishOnly": "n8n-node prerelease"
   },
-  "files": ["dist"],
+  "files": ["dist", "!dist/tsconfig.tsbuildinfo"],
   "n8n": {
     "n8nNodesApiVersion": 1,
     "strict": true,
