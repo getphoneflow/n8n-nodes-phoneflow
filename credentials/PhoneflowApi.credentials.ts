@@ -1,5 +1,6 @@
 import type {
 	IAuthenticateGeneric,
+	Icon,
 	ICredentialTestRequest,
 	ICredentialType,
 	INodeProperties,
@@ -10,8 +11,12 @@ export class PhoneflowApi implements ICredentialType {
 
 	displayName = 'Phoneflow API';
 
-	// Link to your community node's README
-	documentationUrl = 'https://github.com/org/-phoneflow?tab=readme-ov-file#credentials';
+	icon: Icon = {
+		light: 'file:../nodes/Phoneflow/phoneflow.svg',
+		dark: 'file:../nodes/Phoneflow/phoneflow.dark.svg',
+	};
+
+	documentationUrl = 'https://github.com/getphoneflow/n8n-nodes-phoneflow?tab=readme-ov-file#credentials';
 
 	properties: INodeProperties[] = [
 		{
@@ -21,6 +26,15 @@ export class PhoneflowApi implements ICredentialType {
 			typeOptions: { password: true },
 			required: true,
 			default: '',
+			description:
+				'Organization API key starting with <code>pf_</code>. Create it in Phoneflow under Settings > API keys.',
+		},
+		{
+			displayName: 'Base URL',
+			name: 'baseUrl',
+			type: 'string',
+			default: 'https://api.getphoneflow.com',
+			description: 'Change only to use a self-hosted or local Phoneflow API',
 		},
 	];
 
@@ -35,8 +49,8 @@ export class PhoneflowApi implements ICredentialType {
 
 	test: ICredentialTestRequest = {
 		request: {
-			baseURL: 'https://api.getphoneflow.com/v1',
-			url: '/v1/user',
+			baseURL: '={{$credentials.baseUrl}}/v1',
+			url: '/me',
 		},
 	};
 }

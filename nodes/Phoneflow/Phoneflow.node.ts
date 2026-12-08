@@ -1,6 +1,16 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
-import { userDescription } from './resources/user';
-import { companyDescription } from './resources/company';
+
+import { agentDescription } from './resources/agent';
+import { batchCallDescription } from './resources/batchCall';
+import { callExtractionDescription } from './resources/callExtraction';
+import { knowledgeBaseDocumentDescription } from './resources/knowledgeBase';
+import { callDescription } from './resources/call';
+import { contactDescription } from './resources/contact';
+import { phoneNumberDescription } from './resources/phoneNumber';
+import { searchAgents } from './listSearch/searchAgents';
+import { searchPhoneNumbers } from './listSearch/searchPhoneNumbers';
+import { getAgents } from './loadOptions/getAgents';
+import { getAgentVersions } from './loadOptions/getAgentVersions';
 
 export class Phoneflow implements INodeType {
 	description: INodeTypeDescription = {
@@ -10,7 +20,7 @@ export class Phoneflow implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Interact with the Phoneflow API',
+		description: 'Place calls with Phoneflow voice agents and manage agents, numbers and knowledge',
 		defaults: {
 			name: 'Phoneflow',
 		},
@@ -19,7 +29,7 @@ export class Phoneflow implements INodeType {
 		outputs: [NodeConnectionTypes.Main],
 		credentials: [{ name: 'phoneflowApi', required: true }],
 		requestDefaults: {
-			baseURL: 'https://api.getphoneflow.com/v1',
+			baseURL: '={{$credentials.baseUrl}}/v1',
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',
@@ -32,19 +42,34 @@ export class Phoneflow implements INodeType {
 				type: 'options',
 				noDataExpression: true,
 				options: [
-					{
-						name: 'User',
-						value: 'user',
-					},
-					{
-						name: 'Company',
-						value: 'company',
-					},
+					{ name: 'Agent', value: 'agent' },
+					{ name: 'Batch Call', value: 'batchCall' },
+					{ name: 'Call', value: 'call' },
+					{ name: 'Call Extraction', value: 'callExtraction' },
+					{ name: 'Contact', value: 'contact' },
+					{ name: 'Knowledge Base Document', value: 'knowledgeBaseDocument' },
+					{ name: 'Phone Number', value: 'phoneNumber' },
 				],
-				default: 'user',
+				default: 'call',
 			},
-			...userDescription,
-			...companyDescription,
+			...callDescription,
+			...agentDescription,
+			...phoneNumberDescription,
+			...contactDescription,
+			...batchCallDescription,
+			...callExtractionDescription,
+			...knowledgeBaseDocumentDescription,
 		],
+	};
+
+	methods = {
+		listSearch: {
+			searchAgents,
+			searchPhoneNumbers,
+		},
+		loadOptions: {
+			getAgents,
+			getAgentVersions,
+		},
 	};
 }
