@@ -87,3 +87,7 @@ Needs n8n 2.46.1 or later.
 
 * [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
 * [Phoneflow API reference](https://api.getphoneflow.com/v1/docs)
+
+## License
+
+[MIT](LICENSE.md)
