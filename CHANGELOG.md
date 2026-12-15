@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Phoneflow Trigger node: the agent filter moved to **Options → Agent Names or IDs**. Triggers that filtered by agent in 0.1.x need the agents selected again.
+- Codex files use the scoped package name in their node IDs.
+
 ## 0.1.1
 
 - Smaller package: the TypeScript build cache is no longer published.

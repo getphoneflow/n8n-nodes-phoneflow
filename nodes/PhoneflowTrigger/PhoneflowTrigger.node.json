@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-phoneflow.phoneflowTrigger",
+	"node": "@phoneflow/n8n-nodes-phoneflow.phoneflowTrigger",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Communication"],

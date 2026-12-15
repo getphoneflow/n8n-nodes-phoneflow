@@ -1,6 +1,6 @@
 {
   "name": "@phoneflow/n8n-nodes-phoneflow",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n nodes to place calls with Phoneflow voice agents and start workflows from call events",
   "license": "MIT",
   "homepage": "https://github.com/getphoneflow/n8n-nodes-phoneflow",

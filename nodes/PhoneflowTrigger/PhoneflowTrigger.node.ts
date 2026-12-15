@@ -112,13 +112,22 @@ export class PhoneflowTrigger implements INodeType {
 				default: ['call.ended'],
 			},
 			{
-				displayName: 'Agent Names or IDs',
-				name: 'agentIds',
-				type: 'multiOptions',
-				typeOptions: { loadOptionsMethod: 'getAgents' },
-				default: [],
-				description:
-					'Only calls of these agents. Leave empty for all agents. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+				displayName: 'Options',
+				name: 'options',
+				type: 'collection',
+				placeholder: 'Add Option',
+				default: {},
+				options: [
+					{
+						displayName: 'Agent Names or IDs',
+						name: 'agentIds',
+						type: 'multiOptions',
+						typeOptions: { loadOptionsMethod: 'getAgents' },
+						default: [],
+						description:
+							'Only calls of these agents. Leave empty for all agents. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+					},
+				],
 			},
 		],
 	};
@@ -149,7 +158,7 @@ export class PhoneflowTrigger implements INodeType {
 				}
 
 				const events = this.getNodeParameter('events') as string[];
-				const agentIds = this.getNodeParameter('agentIds', []) as string[];
+				const agentIds = this.getNodeParameter('options.agentIds', []) as string[];
 
 				return (
 					webhook.enabled &&
@@ -163,7 +172,7 @@ export class PhoneflowTrigger implements INodeType {
 				const staticData = this.getWorkflowStaticData('node') as WebhookStaticData;
 				const url = this.getNodeWebhookUrl('default') as string;
 				const events = this.getNodeParameter('events') as PhoneflowWebhookEventType[];
-				const agentIds = this.getNodeParameter('agentIds', []) as string[];
+				const agentIds = this.getNodeParameter('options.agentIds', []) as string[];
 
 				// Remove webhooks left behind for this URL (an outdated config, or a
 				// previous registration whose secret was lost) so events are not sent twice.

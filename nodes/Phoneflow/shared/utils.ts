@@ -99,6 +99,9 @@ export async function buildCallExtractionUpdateBody(
 	this: IExecuteSingleFunctions,
 	requestOptions: IHttpRequestOptions,
 ): Promise<IHttpRequestOptions> {
+	// PUT /call-extractions/{id} replaces every field, agents included, and the API
+	// has no partial update. Fetch the current extraction so fields the user left
+	// out of "Update Fields" keep their values instead of being reset.
 	const id = this.getNodeParameter('callExtractionId') as string;
 	const current = await (phoneflowApiRequest<PhoneflowCallExtraction>).call(
 		this,

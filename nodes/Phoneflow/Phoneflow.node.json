@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-phoneflow.phoneflow",
+	"node": "@phoneflow/n8n-nodes-phoneflow.phoneflow",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Communication"],
