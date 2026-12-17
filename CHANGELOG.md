@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- New Phoneflow logo for the Phoneflow node, the Phoneflow Trigger node and the Phoneflow API credential.
+
 ## 0.1.2
 
 - Phoneflow Trigger node: the agent filter moved to **Options → Agent Names or IDs**. Triggers that filtered by agent in 0.1.x need the agents selected again.
